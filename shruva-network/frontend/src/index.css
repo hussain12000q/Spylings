@@ -1,0 +1,492 @@
+/* ═══════════════════════════════════════════════════════════════
+   Shruva Network — التصميم القوطي الداكن
+   ═══════════════════════════════════════════════════════════════ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── الأساسيات ──────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply select-none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-gothic-bg text-gothic-cream font-sans antialiased overflow-x-hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(212, 168, 75, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gothic-border rounded-full;
+  }
+}
+
+/* ─── نسيج الخلفية ────────────────────────────────────────────── */
+
+.texture-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ─── مخلوق Shru (CSS Art) ────────────────────────────────────── */
+
+.shru-creature {
+  @apply relative w-48 h-48 mx-auto cursor-pointer;
+  transition: transform 0.3s ease;
+}
+
+.shru-creature:hover {
+  transform: scale(1.05);
+}
+
+.shru-body {
+  @apply relative w-40 h-36 mx-auto mt-8 rounded-[50%] bg-gradient-to-b from-amber-800 to-amber-900;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* الأذنان */
+.shru-ear-left,
+.shru-ear-right {
+  @apply absolute w-8 h-10 rounded-t-full bg-amber-700 top-[-16px];
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+}
+.shru-ear-left {
+  @apply right-0;
+  transform: rotate(-8deg);
+}
+.shru-ear-right {
+  @apply left-0;
+  transform: rotate(8deg);
+}
+
+/* الوجه */
+.shru-face {
+  @apply absolute top-0 left-0 right-0 bottom-0;
+}
+
+.shru-eye-left,
+.shru-eye-right {
+  @apply absolute w-5 h-6 rounded-full bg-black top-12;
+}
+.shru-eye-left { @apply right-7; }
+.shru-eye-right { @apply left-7; }
+
+.shru-pupil {
+  @apply absolute w-2 h-2 rounded-full bg-white top-1;
+}
+.shru-eye-left .shru-pupil { @apply right-1; }
+.shru-eye-right .shru-pupil { @apply left-1; }
+
+/* الأنف */
+.shru-nose {
+  @apply absolute w-3 h-2.5 rounded-full bg-amber-600 top-[60px] left-1/2 -translate-x-1/2;
+}
+
+/* الفم */
+.shru-mouth {
+  @apply absolute w-6 h-3 border-b-2 border-amber-950 rounded-b-full top-[68px] left-1/2 -translate-x-1/2;
+}
+.shru-mouth.happy { @apply border-amber-950; }
+.shru-mouth.angry { @apply w-3 h-3 border-b-0 border-t-2 top-[64px]; }
+.shru-mouth.eating { @apply w-4 h-4 rounded-full bg-amber-950 top-[65px]; }
+
+/* الخدود */
+.shru-cheek-left,
+.shru-cheek-right {
+  @apply absolute w-4 h-3 rounded-full bg-pink-400/40 top-[58px];
+}
+.shru-cheek-left { @apply right-4; }
+.shru-cheek-right { @apply left-4; }
+
+/* قبعة المحقق */
+.shru-hat {
+  @apply absolute w-32 h-8 bg-gray-900 rounded-full top-[-8px] right-1/2 translate-x-1/2 z-10;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+.shru-hat-top {
+  @apply absolute w-20 h-12 bg-gray-900 rounded-t-full top-[-36px] right-1/2 translate-x-1/2 z-10;
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.3);
+}
+.shru-hat-band {
+  @apply absolute w-32 h-2.5 bg-amber-600 rounded-full top-[-8px] right-1/2 translate-x-1/2 z-20;
+}
+
+/* معطف المحقق */
+.shru-coat {
+  @apply absolute w-44 h-16 bg-gray-800 rounded-b-full -bottom-6 -right-2 z-0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* العدسة المكبرة */
+.shru-magnifier {
+  @apply absolute w-12 h-12 rounded-full border-2 border-amber-500 -top-2 -right-4 z-20;
+  box-shadow: 0 0 8px rgba(212, 168, 75, 0.3);
+}
+.shru-magnifier::after {
+  content: '🔍';
+  @apply text-lg absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+/* الكاميرا */
+.shru-camera {
+  @apply absolute w-8 h-6 bg-gray-700 rounded top-2 right-1/2 translate-x-1/2 z-20
+    border border-gray-600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.shru-camera::before {
+  content: '';
+  @apply absolute w-3 h-3 bg-purple-500/60 rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+.shru-camera::after {
+  content: '';
+  @apply absolute w-6 h-4 bg-gray-600 rounded top-1 right-1/2 translate-x-1/2;
+}
+
+/* ─── حالات المخلوق ──────────────────────────────────────────── */
+
+.shru-creature.happy .shru-eye-left,
+.shru-creature.happy .shru-eye-right {
+  @apply h-3 rounded-full top-14;
+}
+.shru-creature.happy .shru-eye-left .shru-pupil,
+.shru-creature.happy .shru-eye-right .shru-pupil {
+  @apply hidden;
+}
+
+.shru-creature.happy {
+  animation: creatureBounce 2s ease-in-out infinite;
+}
+
+.shru-creature.angry .shru-eye-left,
+.shru-creature.angry .shru-eye-right {
+  @apply h-5 w-4;
+  clip-path: polygon(0 100%, 50% 20%, 100% 100%);
+}
+.shru-creature.angry .shru-eye-left .shru-pupil,
+.shru-creature.angry .shru-eye-right .shru-pupil {
+  @apply w-1.5 h-1.5;
+}
+
+.shru-creature.angry {
+  animation: creatureShake 0.5s ease-in-out infinite;
+}
+
+.shru-creature.eating .shru-mouth {
+  animation: eatMouth 0.3s ease-in-out infinite;
+}
+
+.shru-creature.sleeping {
+  filter: brightness(0.7);
+  animation: creatureSleep 4s ease-in-out infinite;
+}
+.shru-creature.sleeping .shru-eye-left,
+.shru-creature.sleeping .shru-eye-right {
+  @apply h-1.5 rounded-full bg-amber-900 top-[54px];
+}
+
+.shru-creature.photo .shru-camera::before {
+  animation: cameraFlash 0.5s ease-out;
+}
+
+/* ─── حركات CSS ──────────────────────────────────────────────── */
+
+@keyframes creatureBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-2deg); }
+  75% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes creatureShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes eatMouth {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.5); }
+}
+
+@keyframes creatureSleep {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes cameraFlash {
+  0% { background: rgba(255, 255, 255, 0.8); }
+  100% { background: rgba(168, 85, 247, 0.4); }
+}
+
+/* ─── الكروت والأزرار ────────────────────────────────────────── */
+
+.gothic-card {
+  @apply rounded-2xl border border-gothic-border/50 bg-gothic-card/80
+    shadow-xl shadow-black/30 backdrop-blur-sm;
+}
+
+.gothic-card:hover {
+  @apply border-gothic-border shadow-2xl shadow-black/40;
+}
+
+.gothic-btn {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300
+    tracking-wide border;
+}
+
+.gothic-btn-primary {
+  @apply gothic-btn bg-gradient-to-r from-amber-600 to-amber-500
+    text-gothic-bg border-amber-400/30 hover:from-amber-500 hover:to-amber-400
+    hover:shadow-lg hover:shadow-amber-500/20 active:scale-95;
+}
+
+.gothic-btn-secondary {
+  @apply gothic-btn bg-gothic-surface text-gothic-cream border-gothic-border
+    hover:bg-gothic-border hover:border-gothic-purple/30 active:scale-95;
+}
+
+.gothic-btn-disabled {
+  @apply gothic-btn bg-gray-800/50 text-gray-600 border-gray-700/30 cursor-not-allowed;
+}
+
+.gothic-btn-danger {
+  @apply gothic-btn bg-gradient-to-r from-red-700 to-red-600 text-white
+    border-red-500/30 hover:from-red-600 hover:to-red-500 active:scale-95;
+}
+
+/* ─── شريط التقدم ────────────────────────────────────────────── */
+
+.gothic-progress {
+  @apply w-full h-2 rounded-full bg-gothic-border/30 overflow-hidden;
+}
+
+.gothic-progress-fill {
+  @apply h-full rounded-full bg-gradient-to-r from-gothic-purple to-amber-500
+    transition-all duration-1000 ease-linear;
+}
+
+/* ─── شريط التنقل السفلي ─────────────────────────────────────── */
+
+.bottom-nav {
+  @apply fixed bottom-0 left-0 right-0 z-50
+    bg-gothic-bg/95 backdrop-blur-lg border-t border-gothic-border/30
+    flex justify-around items-center py-2 px-1;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.nav-item {
+  @apply flex flex-col items-center gap-1 px-2 py-1 rounded-xl
+    text-gothic-muted transition-all duration-200 relative;
+}
+
+.nav-item.active {
+  @apply text-gothic-gold;
+}
+
+.nav-item.active::before {
+  content: '';
+  @apply absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-0.5
+    bg-gradient-to-r from-gothic-gold to-amber-400 rounded-full;
+}
+
+.nav-item svg {
+  @apply w-5 h-5;
+}
+
+.nav-item span {
+  @apply text-[10px] font-medium;
+}
+
+/* ─── المتجر ────────────────────────────────────────────────── */
+
+.store-item {
+  @apply gothic-card p-4 flex items-center gap-4 cursor-pointer
+    transition-all duration-300 hover:scale-[1.02] hover:border-gothic-gold/30;
+}
+
+.store-item.disabled {
+  @apply opacity-50 cursor-not-allowed hover:scale-100 hover:border-gothic-border/50;
+}
+
+.box-icon {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center text-2xl;
+}
+
+.box-common { @apply bg-amber-900/40 border border-amber-700/30; }
+.box-rare { @apply bg-blue-900/40 border border-blue-700/30; }
+.box-epic { @apply bg-purple-900/40 border border-purple-700/30; }
+.box-legendary { @apply bg-yellow-900/40 border border-yellow-600/30; }
+
+/* ─── أحداث Event Track ──────────────────────────────────────── */
+
+.event-dot {
+  @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold
+    bg-gothic-border/20 text-gothic-muted border border-gothic-border/30
+    transition-all duration-300;
+}
+
+.event-dot.filled {
+  @apply bg-gothic-gold/20 border-gothic-gold/50 text-gothic-gold
+    shadow-lg shadow-amber-500/10;
+}
+
+.event-dot.active {
+  @apply bg-gothic-purple/30 border-gothic-purple text-gothic-accent
+    shadow-lg shadow-purple-500/20;
+}
+
+/* ─── إحالات ────────────────────────────────────────────────── */
+
+.friend-card {
+  @apply gothic-card p-4 flex items-center justify-between gap-3;
+}
+
+.invite-input {
+  @apply w-full bg-gothic-surface text-gothic-cream px-4 py-2.5 rounded-xl
+    border border-gothic-border/50 font-mono text-sm
+    focus:outline-none focus:border-gothic-gold/50 focus:shadow-lg focus:shadow-amber-500/5;
+}
+
+/* ─── باجات ──────────────────────────────────────────────────── */
+
+.badge-chip {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+    text-xs font-semibold border
+    transition-all duration-300;
+}
+
+.badge-chip.common {
+  @apply bg-gray-800/60 text-gray-300 border-gray-700/50;
+}
+.badge-chip.rare {
+  @apply bg-blue-900/40 text-blue-300 border-blue-700/50;
+}
+.badge-chip.epic {
+  @apply bg-purple-900/40 text-purple-300 border-purple-700/50;
+}
+.badge-chip.legendary {
+  @apply bg-yellow-900/40 text-yellow-300 border-yellow-700/50;
+}
+.badge-chip.equipped {
+  @apply ring-2 ring-gothic-gold/50 shadow-lg shadow-amber-500/10;
+}
+
+/* ─── الصفحات ──────────────────────────────────────────────── */
+
+.page-container {
+  @apply relative min-h-screen pb-24 pt-6 px-4 max-w-4xl mx-auto z-10;
+}
+
+.page-title {
+  @apply font-serif text-3xl md:text-4xl text-gothic-cream mb-6;
+}
+
+/* ─── Countdown ──────────────────────────────────────────────── */
+
+.countdown {
+  @apply font-mono text-2xl tracking-wider;
+}
+
+.countdown.normal { @apply text-gothic-cream; }
+.countdown.warning { @apply text-amber-400; }
+.countdown.danger { @apply text-red-400; }
+
+/* ─── مؤشر التحميل ──────────────────────────────────────────── */
+
+.loading-spinner {
+  @apply w-8 h-8 border-2 border-gothic-border rounded-full
+    border-t-gothic-gold animate-spin;
+}
+
+/* ─── حالات الخطأ / الفارغة ─────────────────────────────────── */
+
+.empty-state {
+  @apply flex flex-col items-center justify-center py-16 text-center;
+}
+
+.empty-state-icon {
+  @apply text-6xl mb-4 opacity-30;
+}
+
+.empty-state-text {
+  @apply text-gothic-muted text-lg;
+}
+
+/* ─── toast ──────────────────────────────────────────────────── */
+
+.toast {
+  @apply fixed bottom-24 left-1/2 -translate-x-1/2 z-[100]
+    px-6 py-3 rounded-2xl backdrop-blur-lg shadow-2xl
+    text-sm font-semibold text-center
+    transition-all duration-500;
+  min-width: 200px;
+}
+.toast.success {
+  @apply bg-emerald-900/80 text-emerald-200 border border-emerald-600/30;
+}
+.toast.error {
+  @apply bg-red-900/80 text-red-200 border border-red-600/30;
+}
+.toast.info {
+  @apply bg-amber-900/80 text-amber-200 border border-amber-600/30;
+}
+.toast.hidden {
+  @apply opacity-0 translate-y-4 pointer-events-none;
+}
+.toast.visible {
+  @apply opacity-100 translate-y-0;
+}
+
+/* ─── الإيردروب ─────────────────────────────────────────────── */
+
+.airdrop-glow {
+  box-shadow:
+    0 0 40px rgba(168, 85, 247, 0.15),
+    0 0 80px rgba(168, 85, 247, 0.05);
+}
+
+/* ─── تلميع العناصر الزجاجية ────────────────────────────────── */
+
+.glass {
+  @apply bg-gothic-card/40 backdrop-blur-md border border-gothic-border/20;
+}
+
+/* ─── التجاوب مع الشاشات الصغيرة ───────────────────────────── */
+
+@media (max-width: 640px) {
+  .shru-creature {
+    @apply w-36 h-36;
+  }
+  .shru-body {
+    @apply w-32 h-28;
+  }
+  .shru-hat {
+    @apply w-28 h-6;
+  }
+  .shru-hat-top {
+    @apply w-16 h-10 top-[-28px];
+  }
+  .shru-coat {
+    @apply w-36 h-14;
+  }
+  .page-title {
+    @apply text-2xl;
+  }
+}
